@@ -13,6 +13,7 @@
     <x-layouts.head />
 </head>
 <body class="min-h-dvh overflow-x-hidden bg-navy-900 text-white">
+    <x-loading-screen />
     {{-- Couverture --}}
     <header class="relative isolate flex min-h-dvh flex-col overflow-hidden">
         {{-- Ambiance : halo doré, scintillements --}}

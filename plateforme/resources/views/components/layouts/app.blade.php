@@ -30,6 +30,7 @@
     <x-layouts.head :title="$title" />
 </head>
 <body class="min-h-dvh" @if (session('ephemeral')) data-ephemeral @endif data-home-url="{{ route('home') }}" @if (isset($errors) && collect($errors->getBags())->contains(fn ($bag) => $bag->any())) data-has-errors @endif>
+    <x-loading-screen />
     <div class="lg:flex">
         {{-- Barre latérale (ordinateur) --}}
         <aside class="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-sand bg-white/70 px-5 py-6 backdrop-blur lg:flex">

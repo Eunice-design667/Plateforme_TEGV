@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Leader;
 use App\Enums\AnnouncementStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use App\Services\AnnouncementAttachments;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -14,7 +16,7 @@ use Illuminate\View\View;
  */
 class PublishedAnnouncementController extends Controller
 {
-    public function edit(Request $request, Announcement $announcement): View
+    public function edit(Request $request, Announcement $announcement, AnnouncementAttachments $attachments): View
     {
         $leader = $request->user();
         $reviewedByAnother = $announcement->isBeingReviewedByAnotherThan($leader);
@@ -29,19 +31,25 @@ class PublishedAnnouncementController extends Controller
         return view('leader.announcement-edit', [
             'announcement' => $announcement->load('author', 'claimer', 'validator'),
             'reviewedByAnother' => $reviewedByAnother,
+            'media' => $request->old('media') === null
+                ? $announcement->media
+                : $attachments->available((array) $request->old('media'), $leader, $announcement),
         ]);
     }
 
-    public function update(Request $request, Announcement $announcement): RedirectResponse
+    public function update(Request $request, Announcement $announcement, AnnouncementAttachments $attachments): RedirectResponse
     {
         if ($announcement->status === AnnouncementStatus::Published && $announcement->validated_by !== $request->user()->id) {
             return redirect()->route('leader.dashboard')->with('status', "Cette information a déjà été publiée par {$announcement->validator?->full_name}.");
         }
 
-        $announcement->fill($request->validate([
+        $validated = $request->validate([
             'title' => ['required', 'string', 'max:120'],
             'body' => ['required', 'string', 'max:3000'],
-        ]));
+            ...AnnouncementAttachments::rules(),
+        ]);
+        $files = isset($validated['media']) ? $attachments->validated($validated['media'], $request->user(), $announcement) : null;
+        $announcement->fill($validated);
 
         if ($announcement->status !== AnnouncementStatus::Published) {
             $announcement->status = AnnouncementStatus::Published;
@@ -51,13 +59,20 @@ class PublishedAnnouncementController extends Controller
             $announcement->claimed_at = null;
         }
 
-        $announcement->save();
+        DB::transaction(function () use ($announcement, $attachments, $files) {
+            $announcement->save();
+
+            if ($files !== null) {
+                $attachments->sync($announcement, $files);
+            }
+        });
 
         return redirect()->route('leader.dashboard')->with('status', 'Information publiée pour les chrétiens de TEGV.');
     }
 
     public function destroy(Announcement $announcement): RedirectResponse
     {
+        $announcement->media->each->delete();
         $announcement->delete();
 
         return redirect()->route('leader.dashboard')->with('status', 'Information retirée.');

@@ -12,6 +12,7 @@
             <x-field label="Texte" name="body">
                 <textarea id="body" name="body" rows="6" required maxlength="3000" class="input" placeholder="Date, lieu, à qui s’adresse l’information…">{{ old('body') }}</textarea>
             </x-field>
+            <x-media-field :media="$media" />
             <button class="btn-primary w-full py-3.5">Envoyer pour relecture</button>
         </form>
 

@@ -50,6 +50,7 @@ function handleEphemeralSession() {
 
     // The app was reopened: the member did not choose "Rester connecté".
     body.style.visibility = 'hidden';
+    document.getElementById('loading-screen')?.setAttribute('data-open', 'waiting');
     logoutAndRestart();
 
     return true;
@@ -122,7 +123,7 @@ function setupBackButton() {
     });
 }
 
-function isInternalLink(link, event) {
+export function isInternalLink(link, event) {
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return false;
     }

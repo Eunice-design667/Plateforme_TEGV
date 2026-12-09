@@ -72,6 +72,14 @@ class User extends Authenticatable
     }
 
     /**
+     * @return HasMany<AnnouncementMedia, $this>
+     */
+    public function announcementMedia(): HasMany
+    {
+        return $this->hasMany(AnnouncementMedia::class);
+    }
+
+    /**
      * @return HasMany<Poster, $this>
      */
     public function posters(): HasMany

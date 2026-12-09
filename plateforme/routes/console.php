@@ -16,3 +16,8 @@ Schedule::command('tegv:supprimer-comptes')
     ->dailyAt('03:00')
     ->withoutOverlapping()
     ->onOneServer();
+
+Schedule::command('tegv:nettoyer-medias')
+    ->dailyAt('03:30')
+    ->withoutOverlapping()
+    ->onOneServer();

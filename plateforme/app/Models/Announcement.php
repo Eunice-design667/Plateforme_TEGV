@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['title', 'body'])]
 class Announcement extends Model
@@ -43,6 +44,14 @@ class Announcement extends Model
     public function validator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'validated_by');
+    }
+
+    /**
+     * @return HasMany<AnnouncementMedia, $this>
+     */
+    public function media(): HasMany
+    {
+        return $this->hasMany(AnnouncementMedia::class)->orderBy('position');
     }
 
     /**

@@ -5,6 +5,7 @@ use App\Http\Controllers\AccountDeletionController;
 use App\Http\Controllers\Admin\LeaderApprovalController;
 use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\AnnouncementMediaController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -74,6 +75,8 @@ Route::middleware(['auth', 'cache.headers:private;no_store;no_cache;must_revalid
         Route::get('/informations', [AnnouncementController::class, 'index'])->name('announcements.index');
         Route::get('/informations/proposer', [AnnouncementController::class, 'create'])->name('announcements.create');
         Route::post('/informations', [AnnouncementController::class, 'store'])->name('announcements.store');
+        Route::post('/informations/photos', [AnnouncementMediaController::class, 'storePhoto'])->middleware('throttle:60,60')->name('announcement-media.photos.store');
+        Route::post('/informations/videos', [AnnouncementMediaController::class, 'storeVideo'])->middleware('throttle:20,60')->name('announcement-media.videos.store');
 
         Route::patch('/anniversaire/{birthdayMessage}', [BirthdayMessageController::class, 'update'])->name('birthday-messages.update');
 

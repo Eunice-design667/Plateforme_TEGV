@@ -123,6 +123,15 @@ return [
     'story_days' => (int) env('TEGV_STORY_DAYS', 7),
 
     /*
+     * Photos and videos of an information. 50 MB is also the limit of a file on the
+     * free plan of the storage (Supabase).
+     */
+    'announcement_media' => [
+        'max_files' => (int) env('TEGV_ANNOUNCEMENT_MAX_FILES', 6),
+        'video_max_mb' => (int) env('TEGV_VIDEO_MAX_MB', 50),
+    ],
+
+    /*
      * Church photos copied every Tuesday at 05:30 from the Facebook page (Graph API).
      * The page token comes from a page administrator (see SyncFacebookPhotos).
      */

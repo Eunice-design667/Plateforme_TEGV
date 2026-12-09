@@ -176,6 +176,57 @@
     animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Écran de chargement ------------------------------------------------------ */
+
+@keyframes loading-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+.loading-screen {
+    @apply fixed inset-0 z-100 flex flex-col items-center justify-center bg-navy-900 px-6 text-center;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 0.35s ease,
+        visibility 0s 0.35s;
+}
+
+.loading-screen[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+/* À l'ouverture, la page ne doit pas apparaître avant l'écran. */
+.loading-screen[data-open='opening'] {
+    transition: none;
+}
+
+.loading-logo {
+    @apply relative size-28;
+}
+
+.loading-logo img {
+    @apply size-full rounded-full bg-white;
+}
+
+.loading-logo::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 3px solid rgb(255 255 255 / 0.14);
+    border-top-color: var(--color-gold-400);
+    animation: loading-spin 1s linear infinite;
+}
+
+/* L'écran caché ne doit pas faire travailler le téléphone. */
+.loading-screen:not([data-open]) .loading-logo::after {
+    animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

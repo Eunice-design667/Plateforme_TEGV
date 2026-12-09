@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -61,6 +61,9 @@ return [
             'endpoint' => env('MEDIA_S3_ENDPOINT'),
             'url' => env('MEDIA_S3_PUBLIC_URL'),
             'use_path_style_endpoint' => true,
+            // Addresses given to phones to send a video must not carry the checksum of an empty file.
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
@@ -69,6 +72,7 @@ return [
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
+            'serve' => true, // Receives the videos, like the S3 storage does online.
             'throw' => false,
             'report' => false,
         ],

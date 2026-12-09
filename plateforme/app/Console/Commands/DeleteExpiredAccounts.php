@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\AnnouncementMedia;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -29,6 +30,13 @@ class DeleteExpiredAccounts extends Command
             foreach ($member->posters as $poster) {
                 $disk->delete($poster->image_path);
             }
+
+            // Files this member sent, and every file of the information they proposed.
+            AnnouncementMedia::query()
+                ->whereBelongsTo($member)
+                ->orWhereRelation('announcement', 'user_id', $member->id)
+                ->get()
+                ->each->delete();
 
             // Absences, reports, information, posters and birthday messages go with the account (cascade).
             $member->delete();

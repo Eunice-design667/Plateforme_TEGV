@@ -23,7 +23,7 @@ class HomeController extends Controller
             ->get(['id', 'first_name', 'last_name', 'photo_path']);
 
         $announcements = $user->canSeeAnnouncements()
-            ? Announcement::query()->published()->with('validator')->latest('published_at')->limit(6)->get()
+            ? Announcement::query()->published()->with('validator', 'media')->latest('published_at')->limit(6)->get()
             : collect();
 
         // Written here too, in case the morning task has not run yet.

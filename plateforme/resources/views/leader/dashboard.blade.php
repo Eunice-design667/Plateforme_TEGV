@@ -57,6 +57,9 @@
                         <a href="{{ route('leader.announcements.edit', $proposal) }}" class="btn-primary px-4 py-2"><x-icon name="edit" class="size-4" /> Relire et publier</a>
                     </div>
                     <p class="mt-3 line-clamp-3 text-sm whitespace-pre-line text-ink/80">{{ $proposal->body }}</p>
+                    @if ($proposal->media->isNotEmpty())
+                        <p class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-navy-700"><x-icon name="camera" class="size-4" /> {{ $proposal->media->count() }} {{ $proposal->media->count() > 1 ? 'photos ou vidéos jointes' : 'photo ou vidéo jointe' }}</p>
+                    @endif
                 </article>
             @empty
                 <p class="card mt-3 p-5 text-sm text-muted">Aucune information en attente de validation.</p>

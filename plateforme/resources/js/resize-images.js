@@ -9,7 +9,7 @@ import { toast } from './offline';
  */
 const MAX_SIDE = 1600;
 
-async function shrink(file) {
+export async function shrink(file) {
     if (!file.type.startsWith('image/') || file.type === 'image/gif') {
         return file;
     }

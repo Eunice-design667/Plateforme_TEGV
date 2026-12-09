@@ -59,7 +59,7 @@ class DashboardController extends Controller
                 'droits' => User::query()->where('leader_status', LeaderStatus::Pending->value)->count(),
             ],
             'proposals' => $tab === 'validations'
-                ? Announcement::query()->proposed()->with('author', 'claimer')->oldest()->get()
+                ? Announcement::query()->proposed()->with('author', 'claimer', 'media')->oldest()->get()
                 : collect(),
             'absences' => $tab === 'absences'
                 ? Absence::query()->with('user', 'handler')->whereDate('ends_on', '>=', today()->subDays(30))->orderByRaw('handled_at is not null')->orderBy('starts_on')->get()
