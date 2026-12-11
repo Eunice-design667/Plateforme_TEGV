@@ -1,7 +1,7 @@
 @php
     use App\Support\PhoneNumber;
 
-    $whatsappLink = PhoneNumber::whatsappLink($member->whatsapp, "Bonjour {$member->first_name}, je vous contacte via l'annuaire du TEGV.");
+    $whatsappLink = PhoneNumber::whatsappLink($member->whatsapp, "Bonjour {$member->first_name}, je vous contacte via JERIEL, l'annuaire du TEGV.");
     $isMe = auth()->id() === $member->id;
 @endphp
 

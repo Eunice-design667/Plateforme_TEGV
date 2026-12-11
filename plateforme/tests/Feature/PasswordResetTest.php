@@ -28,7 +28,7 @@ class PasswordResetTest extends TestCase
 
         Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user): bool {
             $mail = $notification->toMail($user);
-            $this->assertSame('TEGV · Choisir un nouveau mot de passe', $mail->subject);
+            $this->assertSame('JERIEL · Choisir un nouveau mot de passe', $mail->subject);
 
             $this->get(route('password.reset', ['token' => $notification->token, 'email' => $user->email]))->assertOk();
 

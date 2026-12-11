@@ -37,7 +37,8 @@
             <a href="{{ route('home') }}" class="flex items-center gap-3 px-2">
                 <img src="/images/logo-rond.png" alt="" class="size-11 rounded-full ring-1 ring-sand">
                 <span class="leading-tight">
-                    <span class="block text-lg font-extrabold tracking-tight text-navy-800">TEGV</span>
+                    <span class="block text-lg font-extrabold tracking-tight text-navy-800">{{ config('tegv.platform.name') }}</span>
+                    <span class="block font-serif text-xs text-gold-600 italic">« {{ config('tegv.platform.meaning') }} »</span>
                     <span class="block font-serif text-xs text-crimson-600 italic">Soli Deo Gloria</span>
                 </span>
             </a>
@@ -96,7 +97,10 @@
             <header class="sticky top-0 z-30 flex items-center justify-between border-b border-sand/70 bg-cream/90 px-4 py-3 backdrop-blur lg:hidden">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <img src="/images/logo-rond.png" alt="" class="size-9 rounded-full ring-1 ring-sand">
-                    <span class="text-base font-extrabold tracking-tight text-navy-800">TEGV</span>
+                    <span class="leading-tight">
+                        <span class="block text-base font-extrabold tracking-tight text-navy-800">{{ config('tegv.platform.name') }}</span>
+                        <span class="block font-serif text-[11px] text-gold-600 italic">« {{ config('tegv.platform.meaning') }} »</span>
+                    </span>
                 </a>
                 <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false" @click.outside="open = false">
                     <button type="button" class="flex min-h-11 items-center gap-1 rounded-full" @click="open = ! open" :aria-expanded="open" aria-label="Menu du compte">

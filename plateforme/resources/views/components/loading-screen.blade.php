@@ -7,8 +7,9 @@
     <div class="loading-logo">
         <img src="/images/logo-rond.png" alt="" width="112" height="112">
     </div>
-    <p class="mt-7 text-3xl font-black tracking-[0.12em] text-white" aria-hidden="true">TEGV</p>
-    <p class="mt-2 text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase" aria-hidden="true">Temple Évangélique<br>Grâce et Victoire</p>
+    <p class="mt-7 text-3xl font-black tracking-[0.12em] text-white" aria-hidden="true">{{ config('tegv.platform.name') }}</p>
+    <p class="mt-1 font-serif text-lg text-gold-300 italic" aria-hidden="true">« {{ config('tegv.platform.meaning') }} »</p>
+    <p class="mt-3 text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase" aria-hidden="true">Temple Évangélique<br>Grâce et Victoire</p>
     <p class="sr-only">Chargement…</p>
 </div>
 <script>

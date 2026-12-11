@@ -2,6 +2,14 @@
 
 return [
 
+    /*
+     * The platform has its own name; "TEGV" is the church.
+     */
+    'platform' => [
+        'name' => 'JERIEL',
+        'meaning' => 'Dieu a fondé',
+    ],
+
     'name' => 'Temple Évangélique Grâce et Victoire',
     'short_name' => 'TEGV',
     'full_name' => 'Église AD, Temple Évangélique Grâce et Victoire',

@@ -34,9 +34,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         ResetPassword::toMailUsing(fn (object $notifiable, string $token) => (new MailMessage)
-            ->subject('TEGV · Choisir un nouveau mot de passe')
+            ->subject('JERIEL · Choisir un nouveau mot de passe')
             ->greeting('Bonjour'.($notifiable->first_name ? " {$notifiable->first_name}" : '').',')
-            ->line('Vous avez demandé à changer le mot de passe de votre compte sur la plateforme du Temple Évangélique Grâce et Victoire.')
+            ->line('Vous avez demandé à changer le mot de passe de votre compte sur JERIEL, la plateforme du Temple Évangélique Grâce et Victoire.')
             ->action('Choisir un nouveau mot de passe', route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]))
             ->line('Ce lien est valable 60 minutes.')
             ->line('Si vous n’êtes pas à l’origine de cette demande, ignorez simplement cet email : votre mot de passe reste inchangé.')

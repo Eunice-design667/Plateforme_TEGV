@@ -23,7 +23,7 @@ class MessageWriter
 
     public function birthdayWishes(string $firstName): string
     {
-        $prompt = "Écris un message de vœux d'anniversaire pour {$firstName}, membre du TEGV, affiché sur la plateforme de l'église le jour de son anniversaire. "
+        $prompt = "Écris un message de vœux d'anniversaire pour {$firstName}, membre du TEGV, affiché sur JERIEL, la plateforme de l'église, le jour de son anniversaire. "
             .'Souhaite-lui une belle journée et une année bénie. Ne mentionne jamais son âge.';
 
         return $this->write($prompt) ?? "Joyeux anniversaire {$firstName} ! Toute la famille du TEGV se réjouit avec vous "

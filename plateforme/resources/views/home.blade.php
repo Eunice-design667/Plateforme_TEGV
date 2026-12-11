@@ -15,7 +15,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <h1 class="text-2xl font-serif font-semibold tracking-tight text-navy-900 sm:text-3xl">{{ $greeting }}, {{ $user->first_name }}</h1>
-            <p class="mt-1 text-sm text-muted first-letter:uppercase">{{ now()->translatedFormat('l j F Y') }} · Bienvenue au TEGV</p>
+            <p class="mt-1 text-sm text-muted first-letter:uppercase">{{ now()->translatedFormat('l j F Y') }} · Bienvenue sur {{ config('tegv.platform.name') }}</p>
         </div>
         @if ($user->isLeader())
             <a href="{{ route('leader.dashboard') }}" class="btn-light hidden sm:inline-flex"><x-icon name="shield" class="size-4 text-gold-600" /> Espace responsables</a>

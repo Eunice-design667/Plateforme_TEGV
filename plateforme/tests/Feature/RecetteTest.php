@@ -40,7 +40,7 @@ class RecetteTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('/images/logo-rond.png')
-            ->assertSeeInOrder(['Bienvenue au', 'TEGV'])
+            ->assertSeeInOrder(['Bienvenue sur', 'JERIEL', 'Dieu a fondé', 'Temple Évangélique Grâce et Victoire'])
             ->assertSee('Trouver un frère ou une sœur')
             ->assertSee('Prévenir les responsables')
             ->assertSee('Suivre la vie de l’église')

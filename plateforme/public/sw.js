@@ -1,6 +1,6 @@
 // Service worker minimal : met en cache les images et les fichiers de l'interface
 // pour que l'application s'ouvre vite, même avec une connexion faible.
-const CACHE = 'tegv-v2';
+const CACHE = 'tegv-v3';
 const OFFLINE_PAGE = '/hors-ligne.html';
 const PRECACHE = [OFFLINE_PAGE, '/images/logo-rond.png', '/images/eglise/culte.jpg', '/icons/icon-192.png'];
 

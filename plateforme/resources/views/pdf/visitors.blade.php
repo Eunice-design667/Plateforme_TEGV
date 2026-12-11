@@ -65,6 +65,6 @@
         </table>
     @endif
 
-    <div class="foot">TEGV · Liste des visiteurs · données personnelles à usage interne de l’église</div>
+    <div class="foot">{{ config('tegv.platform.name') }} · Liste des visiteurs · données personnelles à usage interne de l’église</div>
 </body>
 </html>

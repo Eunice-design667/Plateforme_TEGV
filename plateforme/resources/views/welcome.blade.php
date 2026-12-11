@@ -52,12 +52,13 @@
 
         {{-- Titre --}}
         <div class="relative z-30 mx-auto -mt-10 px-5 text-center sm:-mt-12">
-            <p class="reveal font-serif text-4xl text-gold-300 italic sm:text-6xl" style="animation-delay: 0.6s">Bienvenue au</p>
-            <h1 class="reveal relative inline-block font-sans text-[4.6rem] leading-none font-black tracking-[0.06em] text-white sm:text-[8rem]" style="animation-delay: 0.75s">
-                TEGV
+            <p class="reveal font-serif text-4xl text-gold-300 italic sm:text-6xl" style="animation-delay: 0.6s">Bienvenue sur</p>
+            <h1 class="reveal relative inline-block font-sans text-[4rem] leading-none font-black tracking-[0.06em] text-white sm:text-[8rem]" style="animation-delay: 0.75s">
+                {{ config('tegv.platform.name') }}
                 <span class="absolute -top-1 -right-9 rotate-12 rounded-md bg-crimson-600 px-2 py-1 text-center text-[10px] leading-tight font-extrabold tracking-normal shadow-lg sm:-right-14 sm:text-sm">DIM.<br>8H</span>
             </h1>
-            <p class="reveal mt-1 text-[11px] font-semibold tracking-[0.3em] text-white/70 uppercase sm:text-sm" style="animation-delay: 0.9s">Temple Évangélique Grâce et Victoire</p>
+            <p class="reveal mt-1 font-serif text-xl text-gold-300 italic sm:text-3xl" style="animation-delay: 0.85s">« {{ config('tegv.platform.meaning') }} »</p>
+            <p class="reveal mt-2 text-[11px] font-semibold tracking-[0.3em] text-white/70 uppercase sm:text-sm" style="animation-delay: 0.9s">Temple Évangélique Grâce et Victoire</p>
         </div>
 
         <div class="reveal relative z-30 mx-auto mt-7 grid grid-cols-1 w-full max-w-lg gap-3 px-5 whitespace-nowrap sm:grid-cols-2" style="animation-delay: 1.05s">
@@ -82,7 +83,7 @@
     <main class="bg-cream text-ink">
         <div class="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-20">
             <div>
-                <p class="eyebrow">La plateforme de la famille TEGV</p>
+                <p class="eyebrow">{{ config('tegv.platform.name') }}, la plateforme de la famille TEGV</p>
                 <h2 class="mt-2 font-serif text-4xl leading-tight font-semibold text-navy-900 sm:text-5xl">L’église, <em class="text-crimson-600">dans votre téléphone</em>.</h2>
                 <p class="mt-4 max-w-md text-muted">« {{ config('tegv.motto') }} »</p>
 
